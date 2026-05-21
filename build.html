@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Build Your PC - KEN Info Systems</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:#050b16;
+      color:#fff;
+      min-height:100vh;
+      padding:40px 20px;
+      background-image:
+      radial-gradient(circle at top right,#10213f 0%,transparent 30%),
+      radial-gradient(circle at bottom left,#171033 0%,transparent 30%);
+    }
+
+    .container{
+      max-width:1250px;
+      margin:auto;
+      background:rgba(10,16,29,0.96);
+      border-radius:28px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.08);
+      box-shadow:
+      0 0 50px rgba(0,0,0,0.5),
+      0 0 60px rgba(0,217,255,0.08);
+    }
+
+    .top{
+      padding:50px;
+      background:
+      linear-gradient(135deg,rgba(0,217,255,0.08),rgba(109,74,255,0.08)),
+      #0d1422;
+      border-bottom:1px solid rgba(255,255,255,0.08);
+    }
+
+    .badge{
+      display:inline-block;
+      padding:8px 18px;
+      border-radius:999px;
+      background:rgba(0,217,255,0.12);
+      border:1px solid rgba(0,217,255,0.25);
+      color:#7ee7ff;
+      font-size:13px;
+      font-weight:600;
+      margin-bottom:20px;
+    }
+
+    h1{
+      font-size:52px;
+      line-height:1.1;
+      margin-bottom:18px;
+      font-weight:800;
+      background:linear-gradient(to right,#fff,#7ee7ff);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .top p{
+      color:#a8b0bd;
+      line-height:1.8;
+      max-width:760px;
+    }
+
+    form{
+      padding:45px;
+    }
+
+    .section-title{
+      font-size:24px;
+      margin-bottom:30px;
+      font-weight:700;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:22px;
+    }
+
+    .full{
+      grid-column:1/3;
+    }
+
+    .field{
+      display:flex;
+      flex-direction:column;
+    }
+
+    label{
+      margin-bottom:10px;
+      color:#d1d5db;
+      font-size:14px;
+      font-weight:500;
+    }
+
+    select,
+    input,
+    textarea{
+      width:100%;
+      background:#111827;
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:16px;
+      padding:16px;
+      color:#fff;
+      font-size:15px;
+      outline:none;
+      transition:0.3s;
+    }
+
+    textarea{
+      resize:none;
+      min-height:120px;
+    }
+
+    select:focus,
+    input:focus,
+    textarea:focus{
+      border-color:#00d9ff;
+      box-shadow:0 0 0 4px rgba(0,217,255,0.1);
+    }
+
+    input[type="range"]{
+      appearance:none;
+      height:10px;
+      border-radius:20px;
+      background:linear-gradient(to right,#00d9ff,#6d4aff);
+      padding:0;
+      cursor:pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb{
+      appearance:none;
+      width:24px;
+      height:24px;
+      border-radius:50%;
+      background:#fff;
+      border:4px solid #00d9ff;
+      cursor:pointer;
+    }
+
+    .budget-text{
+      margin-top:14px;
+      color:#7ee7ff;
+      font-size:20px;
+      font-weight:700;
+    }
+
+    .submit-btn{
+      width:100%;
+      margin-top:35px;
+      border:none;
+      padding:18px;
+      border-radius:18px;
+      background:linear-gradient(to right,#00d9ff,#6d4aff);
+      color:#fff;
+      font-size:17px;
+      font-weight:700;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .submit-btn:hover{
+      transform:translateY(-3px);
+      box-shadow:0 10px 30px rgba(0,217,255,0.25);
+    }
+
+    .features{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:20px;
+      margin-top:35px;
+    }
+
+    .feature{
+      background:#111827;
+      border:1px solid rgba(255,255,255,0.07);
+      border-radius:20px;
+      padding:22px;
+    }
+
+    .feature h3{
+      margin-bottom:10px;
+      color:#7ee7ff;
+      font-size:16px;
+    }
+
+    .feature p{
+      color:#9ca3af;
+      line-height:1.7;
+      font-size:14px;
+    }
+
+    @media(max-width:950px){
+
+      .grid{
+        grid-template-columns:1fr;
+      }
+
+      .full{
+        grid-column:1;
+      }
+
+      .features{
+        grid-template-columns:1fr;
+      }
+
+      h1{
+        font-size:38px;
+      }
+
+      .top,
+      form{
+        padding:30px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="top">
+
+      <div class="badge">
+        ADVANCED PC CONFIGURATOR
+      </div>
+
+      <h1>Configure Your Professional PC</h1>
+
+      <p>
+        Build custom gaming, AI, editing, workstation and streaming PCs
+        with premium components based on your budget and performance needs.
+      </p>
+
+    </div>
+
+    <form 
+      action="https://formsubmit.co/sabarivelsai@gmail.com" 
+      method="POST"
+    >
+
+      <input type="hidden" name="_subject" value="New PC Build Request - KEN Info Systems">
+
+      <input type="hidden" name="_captcha" value="false">
+
+      <input type="hidden" name="_template" value="table">
+
+      <div class="section-title">
+        Build Configuration
+      </div>
+
+      <div class="grid">
+
+        <!-- USE -->
+        <div class="field">
+
+          <label>Primary Usage</label>
+
+          <select name="Primary Usage">
+            <option>The option is not selected</option>
+            <option>Gaming</option>
+            <option>AI / Machine Learning</option>
+            <option>Video Editing</option>
+            <option>Programming / Development</option>
+            <option>Streaming</option>
+            <option>Office / Productivity</option>
+            <option>3D Rendering</option>
+          </select>
+
+          <input 
+            type="text" 
+            name="Custom Usage"
+            placeholder="Type custom usage if not listed"
+            style="margin-top:12px;"
+          >
+
+        </div>
+
+        <!-- BUDGET -->
+        <div class="field">
+
+          <label>Budget (₹)</label>
+
+          <input 
+            type="range"
+            id="budgetRange"
+            name="Budget"
+            min="0"
+            max="500000"
+            step="5000"
+            value="50000"
+            oninput="budgetValue.innerText='₹ ' + Number(this.value).toLocaleString('en-IN')"
+          >
+
+          <p id="budgetValue" class="budget-text">
+            ₹ 50,000
+          </p>
+
+        </div>
+
+        <!-- CPU BRAND -->
+        <div class="field">
+
+          <label>Processor Brand</label>
+
+          <select 
+            id="cpuBrand" 
+            name="Processor Brand"
+            onchange="updateProcessorOptions()"
+          >
+
+            <option value="">The option is not selected</option>
+            <option value="intel">Intel</option>
+            <option value="amd">AMD</option>
+
+          </select>
+
+          <input 
+            type="text"
+            name="Custom Processor Brand"
+            placeholder="Type processor brand if not listed"
+            style="margin-top:12px;"
+          >
+
+        </div>
+
+        <!-- CPU MODEL -->
+        <div class="field">
+
+          <label>Processor Model</label>
+
+          <select id="cpuModel" name="Processor Model">
+            <option>The option is not selected</option>
+          </select>
+
+          <input 
+            type="text"
+            name="Custom Processor Model"
+            placeholder="Type processor model if not listed"
+            style="margin-top:12px;"
+          >
+
+        </div>
+
+        <!-- INTEL GENERATION -->
+        <div class="field" id="intelGenBox" style="display:none;">
+
+          <label>Intel Generation</label>
+
+          <select name="Intel Generation">
+
+            <option>The option is not selected</option>
+            <option>3rd Generation</option>
+            <option>4th Generation</option>
+            <option>5th Generation</option>
+            <option>6th Generation</option>
+            <option>7th Generation</option>
+            <option>8th Generation</option>
+            <option>9th Generation</option>
+            <option>10th Generation</option>
+            <option>11th Generation</option>
+            <option>12th Generation</option>
+            <option>13th Generation</option>
+            <option>14th Generation</option>
+
+          </select>
+
+        </div>
+
+        <!-- AMD SERIES -->
+        <div class="field" id="amdSeriesBox" style="display:none;">
+
+          <label>AMD Series</label>
+
+          <select name="AMD Series">
+
+            <option>The option is not selected</option>
+            <option>A-Series</option>
+            <option>Athlon</option>
+            <option>Ryzen 3</option>
+            <option>Ryzen 5</option>
+            <option>Ryzen 7</option>
+            <option>Ryzen 9</option>
+            <option>Threadripper</option>
+
+          </select>
+
+        </div>
+
+        <!-- GPU -->
+        <div class="field">
+
+          <label>Graphics Card</label>
+
+          <select name="Graphics Card">
+
+            <option>The option is not selected</option>
+            <option>None</option>
+            <option>NVIDIA RTX 3050</option>
+            <option>NVIDIA RTX 4060</option>
+            <option>NVIDIA RTX 4070</option>
+            <option>NVIDIA RTX 4080</option>
+            <option>NVIDIA RTX 4090</option>
+            <option>AMD RX 7600</option>
+            <option>AMD RX 7800 XT</option>
+            <option>AMD RX 7900 XTX</option>
+
+          </select>
+
+          <input 
+            type="text"
+            name="Custom GPU"
+            placeholder="Type GPU model if not listed"
+            style="margin-top:12px;"
+          >
+
+        </div>
+
+        <!-- RAM -->
+        <div class="field">
+
+          <label>RAM</label>
+
+          <select name="RAM">
+
+            <option>The option is not selected</option>
+            <option>4GB DDR3</option>
+            <option>8GB DDR4</option>
+            <option>16GB DDR4</option>
+            <option>32GB DDR5</option>
+            <option>64GB DDR5</option>
+            <option>128GB DDR5</option>
+
+          </select>
+
+          <input 
+            type="text"
+            name="Custom RAM"
+            placeholder="Type RAM configuration if not listed"
+            style="margin-top:12px;"
+          >
+
+        </div>
+
+        <!-- STORAGE -->
+        <div class="field">
+
+          <label>Storage</label>
+
+          <select name="Storage">
+
+            <option>The option is not selected</option>
+            <option>256GB SSD</option>
+            <option>512GB NVMe SSD</option>
+            <option>1TB NVMe SSD</option>
+            <option>2TB NVMe SSD</option>
+            <option>4TB HDD + SSD Combo</option>
+
+          </select>
+
+          <input 
+            type="text"
+            name="Custom Storage"
+            placeholder="Type storage option if not listed"
+            style="margin-top:12px;"
+          >
+
+        </div>
+
+        <!-- MOTHERBOARD BRAND -->
+        <div class="field">
+
+          <label>Motherboard Brand</label>
+
+          <select name="Motherboard Brand">
+
+            <option>The option is not selected</option>
+            <option>ASUS</option>
+            <option>Gigabyte</option>
+            <option>MSI</option>
+            <option>ASRock</option>
+
+          </select>
+
+          <input 
+            type="text"
+            name="Custom Motherboard Brand"
+            placeholder="Type motherboard brand if not listed"
+            style="margin-top:12px;"
+          >
+
+        </div>
+
+        <!-- BOARD TYPE -->
+        <div class="field">
+
+          <label>Motherboard Type</label>
+
+          <select name="Motherboard Type">
+
+            <option>The option is not selected</option>
+            <option>ATX</option>
+            <option>Micro ATX</option>
+            <option>Mini ITX</option>
+            <option>E-ATX</option>
+
+          </select>
+
+        </div>
+
+        <!-- MOTHERBOARD MODEL -->
+        <div class="field full">
+
+          <label>Motherboard Model</label>
+
+          <input 
+            type="text"
+            name="Motherboard Model"
+            placeholder="Example: ASUS 310 MOTHERBOARD"
+          >
+
+        </div>
+
+        <!-- COOLING -->
+        <div class="field">
+
+          <label>Cooling System</label>
+
+          <select name="Cooling System">
+
+            <option>The option is not selected</option>
+            <option>Stock Cooler</option>
+            <option>Air Cooler</option>
+            <option>240mm Liquid Cooler</option>
+            <option>360mm Liquid Cooler</option>
+            <option>Custom Liquid Cooling</option>
+
+          </select>
+
+          <input 
+            type="text"
+            name="Custom Cooling"
+            placeholder="Type cooler model if not listed"
+            style="margin-top:12px;"
+          >
+
+        </div>
+
+        <!-- CASE -->
+        <div class="field">
+
+          <label>Cabinet / Case</label>
+
+          <select name="Cabinet">
+
+            <option>The option is not selected</option>
+            <option>Mid Tower RGB</option>
+            <option>Full Tower RGB</option>
+            <option>Compact Mini Tower</option>
+            <option>White Premium RGB Case</option>
+            <option>Lian Li O11 Dynamic</option>
+            <option>NZXT H9 Flow</option>
+            <option>Corsair 4000D</option>
+            <option>Cooler Master TD500</option>
+            <option>Fingers Cabinet</option>
+
+          </select>
+
+          <input 
+            type="text"
+            name="Custom Cabinet"
+            placeholder="Type the cabinet/case name you want"
+            style="margin-top:12px;"
+          >
+
+        </div>
+
+        <!-- PSU BRAND -->
+        <div class="field">
+
+          <label>PSU Brand</label>
+
+          <select name="PSU Brand">
+
+            <option>The option is not selected</option>
+            <option>Corsair</option>
+            <option>Cooler Master</option>
+            <option>Deepcool</option>
+            <option>MSI</option>
+            <option>Gigabyte</option>
+            <option>ASUS</option>
+            <option>Antec</option>
+
+          </select>
+
+          <input 
+            type="text"
+            name="Custom PSU Brand"
+            placeholder="Type PSU brand if not listed"
+            style="margin-top:12px;"
+          >
+
+        </div>
+
+        <!-- PSU WATT -->
+        <div class="field">
+
+          <label>PSU Wattage</label>
+
+          <select name="PSU Wattage">
+
+            <option>The option is not selected</option>
+            <option>450W</option>
+            <option>550W</option>
+            <option>650W</option>
+            <option>750W</option>
+            <option>850W</option>
+            <option>1000W</option>
+
+          </select>
+
+          <input 
+            type="text"
+            name="Custom PSU Wattage"
+            placeholder="Type PSU wattage if not listed"
+            style="margin-top:12px;"
+          >
+
+        </div>
+
+        <!-- PHONE -->
+        <div class="field full">
+
+          <label>Phone Number</label>
+
+          <input 
+            type="tel"
+            name="Phone Number"
+            placeholder="+91 XXXXX XXXXX"
+          >
+
+        </div>
+
+        <!-- EXTRA -->
+        <div class="field full">
+
+          <label>Additional Requirements</label>
+
+          <textarea 
+            name="Additional Requirements"
+            placeholder="Mention RGB setup, monitor requirement, white build, WiFi support, accessories, etc."
+          ></textarea>
+
+        </div>
+
+      </div>
+
+      <div class="features">
+
+        <div class="feature">
+
+          <h3>Premium Components</h3>
+
+          <p>
+            Professional components from Intel, AMD, ASUS, MSI, NVIDIA and Gigabyte.
+          </p>
+
+        </div>
+
+        <div class="feature">
+
+          <h3>Budget Optimization</h3>
+
+          <p>
+            Balanced performance configuration based on your exact budget and workload.
+          </p>
+
+        </div>
+
+        <div class="feature">
+
+          <h3>Performance Tuning</h3>
+
+          <p>
+            Optimized systems for gaming, AI workloads, editing, streaming and more.
+          </p>
+
+        </div>
+
+      </div>
+
+      <button class="submit-btn" type="submit">
+
+        Submit Build Request
+
+      </button>
+
+    </form>
+
+  </div>
+
+  <script>
+
+    function updateProcessorOptions(){
+
+      const brand = document.getElementById("cpuBrand").value;
+
+      const cpuModel = document.getElementById("cpuModel");
+
+      const intelGenBox = document.getElementById("intelGenBox");
+
+      const amdSeriesBox = document.getElementById("amdSeriesBox");
+
+      cpuModel.innerHTML = "";
+
+      if(brand === "intel"){
+
+        intelGenBox.style.display = "block";
+
+        amdSeriesBox.style.display = "none";
+
+        cpuModel.innerHTML = `
+
+          <option>The option is not selected</option>
+          <option>Intel Pentium</option>
+          <option>Intel Celeron</option>
+          <option>Intel Core i3</option>
+          <option>Intel Core i5</option>
+          <option>Intel Core i7</option>
+          <option>Intel Core i9</option>
+          <option>Intel Xeon</option>
+
+        `;
+      }
+
+      else if(brand === "amd"){
+
+        intelGenBox.style.display = "none";
+
+        amdSeriesBox.style.display = "block";
+
+        cpuModel.innerHTML = `
+
+          <option>The option is not selected</option>
+          <option>AMD A-Series</option>
+          <option>AMD Athlon</option>
+          <option>AMD Ryzen 3</option>
+          <option>AMD Ryzen 5</option>
+          <option>AMD Ryzen 7</option>
+          <option>AMD Ryzen 9</option>
+          <option>AMD Threadripper</option>
+
+        `;
+      }
+
+      else{
+
+        intelGenBox.style.display = "none";
+
+        amdSeriesBox.style.display = "none";
+
+        cpuModel.innerHTML = `
+
+          <option>The option is not selected</option>
+
+        `;
+      }
+    }
+
+  </script>
+
+</body>
+</html>

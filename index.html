@@ -1,0 +1,391 @@
+<!-- ========================= -->
+<!-- index.html -->
+<!-- ========================= -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KEN Info Systems</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:#050b16;
+      color:#fff;
+      overflow-x:hidden;
+    }
+
+    .hero{
+      min-height:100vh;
+      background:
+      linear-gradient(rgba(4,8,15,0.82),rgba(4,8,15,0.9)),
+      url('https://images.unsplash.com/photo-1587202372775-e229f172b9d7?q=80&w=1920&auto=format&fit=crop') center/cover;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:40px 20px;
+    }
+
+    .hero-content{
+      width:100%;
+      max-width:1200px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:60px;
+      align-items:center;
+    }
+
+    .left .tag{
+      display:inline-block;
+      padding:8px 18px;
+      border-radius:999px;
+      background:rgba(0,217,255,0.12);
+      border:1px solid rgba(0,217,255,0.25);
+      color:#7ee7ff;
+      font-size:13px;
+      font-weight:600;
+      margin-bottom:20px;
+      letter-spacing:0.5px;
+    }
+
+    .left h1{
+      font-size:65px;
+      line-height:1.05;
+      margin-bottom:20px;
+      font-weight:800;
+      background:linear-gradient(to right,#ffffff,#7ee7ff);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .left p{
+      color:#b8c0cc;
+      font-size:17px;
+      line-height:1.8;
+      max-width:600px;
+      margin-bottom:35px;
+    }
+
+    .buttons{
+      display:flex;
+      gap:18px;
+      flex-wrap:wrap;
+    }
+
+    .primary-btn{
+      padding:16px 34px;
+      border:none;
+      border-radius:14px;
+      background:linear-gradient(to right,#00d9ff,#6d4aff);
+      color:#fff;
+      text-decoration:none;
+      font-weight:700;
+      transition:0.3s;
+      box-shadow:0 10px 25px rgba(0,217,255,0.18);
+    }
+
+    .primary-btn:hover{
+      transform:translateY(-4px);
+    }
+
+    .secondary-btn{
+      padding:16px 34px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,0.12);
+      color:#fff;
+      text-decoration:none;
+      font-weight:600;
+      background:rgba(255,255,255,0.03);
+      transition:0.3s;
+    }
+
+    .secondary-btn:hover{
+      background:rgba(255,255,255,0.06);
+    }
+
+    .right{
+      display:flex;
+      justify-content:center;
+    }
+
+    .card{
+      width:100%;
+      max-width:450px;
+      background:rgba(15,23,42,0.95);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:28px;
+      padding:35px;
+      box-shadow:
+      0 0 40px rgba(0,0,0,0.5),
+      0 0 60px rgba(0,217,255,0.08);
+    }
+
+    .card img{
+      width:150px;
+      margin-bottom:25px;
+      filter:drop-shadow(0 0 20px rgba(0,217,255,0.25));
+    }
+
+    .spec{
+      display:flex;
+      justify-content:space-between;
+      padding:16px 0;
+      border-bottom:1px solid rgba(255,255,255,0.08);
+    }
+
+    .spec:last-child{
+      border:none;
+    }
+
+    .spec h3{
+      font-size:15px;
+      color:#9ca3af;
+      font-weight:500;
+    }
+
+    .spec span{
+      color:#fff;
+      font-weight:600;
+    }
+
+    .brands{
+      padding:70px 20px;
+      background:#0a101d;
+      text-align:center;
+    }
+
+    .brands h2{
+      font-size:38px;
+      margin-bottom:18px;
+    }
+
+    .brands p{
+      color:#9ca3af;
+      margin-bottom:40px;
+    }
+
+    .brand-grid{
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:25px;
+    }
+
+    .brand-box{
+  width:180px;
+  height:120px;
+  background:#111827;
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:18px;
+  padding:20px;
+  transition:0.3s;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.brand-box:hover{
+  transform:translateY(-5px);
+  box-shadow:0 0 25px rgba(0,217,255,0.12);
+}
+
+.brand-box img{
+  max-width:120px;
+  max-height:50px;
+  width:auto;
+  height:auto;
+  object-fit:contain;
+}
+
+    .brand-box:hover{
+      transform:translateY(-5px);
+      box-shadow:0 0 25px rgba(0,217,255,0.12);
+    }
+
+    .brand-box img{
+      height:42px;
+    }
+
+    footer{
+      padding:35px 20px;
+      text-align:center;
+      background:#050b16;
+      color:#7c8595;
+      border-top:1px solid rgba(255,255,255,0.05);
+    }
+
+    @media(max-width:950px){
+
+      .hero-content{
+        grid-template-columns:1fr;
+      }
+
+      .left{
+        text-align:center;
+      }
+
+      .left p{
+        margin:auto auto 35px;
+      }
+
+      .buttons{
+        justify-content:center;
+      }
+
+      .left h1{
+        font-size:48px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <div class="left">
+
+        <div class="tag">
+          PROFESSIONAL CUSTOM PC BUILDS
+        </div>
+
+        <h1>
+          Build Powerful <br>
+          PCs For Every Need
+        </h1>
+
+        <p>
+          Professional gaming, editing, AI, streaming and workstation PCs
+          built with premium components from Intel, AMD, ASUS, Gigabyte,
+          MSI, NVIDIA and more.
+        </p>
+<p>
+   #16C,Varadhanar Street,(Opp to SBI) Behind New Bustand,Chengalpattu.
+</p>
+        
+    
+
+        <div class="buttons">
+
+          <a href="build.html" class="primary-btn">
+            Start Your Build
+          </a>
+
+          <a href="#brands" class="secondary-btn">
+            Explore Brands
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="right">
+
+        <div class="card">
+
+          <img src="logo.png" alt="KEN Logo">
+
+          <div class="spec">
+            <h3>Gaming Builds</h3>
+            <span>RTX Series</span>
+          </div>
+
+          <div class="spec">
+            <h3>AI Workstations</h3>
+            <span>Ryzen / Intel</span>
+          </div>
+
+          <div class="spec">
+            <h3>Cooling</h3>
+            <span>Liquid & Air</span>
+          </div>
+
+          <div class="spec">
+            <h3>Performance</h3>
+            <span>Optimized</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="brands" id="brands">
+
+    <h2>Trusted Technology Brands</h2>
+
+    <p>
+      High quality components from industry-leading manufacturers.
+    </p>
+
+<div class="brand-grid">
+
+  <div class="brand-box">
+    <img src="intel.png" alt="Intel">
+  </div>
+
+  <div class="brand-box">
+    <img src="asus.png" alt="ASUS">
+  </div>
+
+  <div class="brand-box">
+    <img src="gigabyte.png" alt="Gigabyte">
+  </div>
+
+  <div class="brand-box">
+    <img src="asrock.png" alt="ASRock">
+  </div>
+
+  <div class="brand-box">
+    <img src="fingers.png" alt="Fingers">
+  </div>
+
+  <div class="brand-box">
+    <img src="lapcare.png" alt="Lapcare">
+  </div>
+
+  <div class="brand-box">
+    <img src="powerx.png" alt="PowerX">
+  </div>
+
+  <div class="brand-box">
+    <img src="msi.png" alt="MSI">
+  </div>
+
+</div>
+
+    </div>
+
+  </section>
+
+  <footer>
+
+    <p>KEN Info Systems • Raising of Knowledge</p>
+
+    <p>Contact: +91-9384476839/9842275956</p>
+
+  </footer>
+
+</body>
+</html>
